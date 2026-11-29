@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -36,12 +37,30 @@ class Program
         string nome = Console.ReadLine();
 
         Console.WriteLine("Digite o valor do produto: ");
-        double preco = double.Parse(Console.ReadLine());
 
-        Console.WriteLine("Digite o quantidade do produto: ");
-        int quantidade = int.Parse(Console.ReadLine());
+        double preco;
 
-        Console.WriteLine("Digite o unidade do produto: ");
+        while (true)
+        {
+            if (double.TryParse(Console.ReadLine(), out preco))
+                break;
+
+            Console.WriteLine("Preço inválido! Digite um número:");
+        }
+
+        Console.WriteLine("Digite a quantidade do produto: ");
+
+        int quantidade;
+
+        while (true)
+        {
+            if (int.TryParse(Console.ReadLine(), out quantidade))
+                break;
+
+            Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+        }
+
+        Console.WriteLine("Digite a unidade do produto: ");
         string unidadeMedida = Console.ReadLine();
 
         produtos.Add(new Produto
@@ -57,6 +76,7 @@ class Program
     static void RealizarVenda()
     {
         Console.Clear();
+
         Console.WriteLine("Digite o nome do produto: ");
         string nome = Console.ReadLine();
 
@@ -65,11 +85,20 @@ class Program
             if (produtos[i].nome == nome)
             {
                 Console.WriteLine("Digite a quantidade: ");
-                int quantidade = int.Parse(Console.ReadLine());
+
+                int quantidade;
+
+                while (true)
+                {
+                    if (int.TryParse(Console.ReadLine(), out quantidade))
+                        break;
+
+                    Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+                }
 
                 if (produtos[i].quantidadeEmEstoque < quantidade)
                 {
-                    Console.WriteLine("Quantidade insisponivel. ");
+                    Console.WriteLine("Quantidade indisponível. ");
                 }
                 else
                 {
@@ -108,6 +137,7 @@ class Program
     static void ConsultarProdutos()
     {
         Console.Clear();
+
         foreach (Produto listagemProdutos in produtos)
         {
             Console.WriteLine($"ID: {listagemProdutos.ID}");
@@ -129,7 +159,12 @@ class Program
                 Console.WriteLine("2 - Excluir Produto");
                 Console.WriteLine("3 - Sair");
 
-                int opcao = int.Parse(Console.ReadLine());
+                if (!int.TryParse(Console.ReadLine(), out int opcao))
+                {
+                    Console.WriteLine("Opção inválida! Digite um número.");
+                    Console.ReadLine();
+                    continue;
+                }
 
                 switch (opcao)
                 {
@@ -166,7 +201,16 @@ class Program
 
                                     case "2":
                                         Console.WriteLine("Informe o novo preço: ");
-                                        double novoPreco = double.Parse(Console.ReadLine());
+
+                                        double novoPreco;
+
+                                        while (true)
+                                        {
+                                            if (double.TryParse(Console.ReadLine(), out novoPreco))
+                                                break;
+
+                                            Console.WriteLine("Preço inválido! Digite um número:");
+                                        }
 
                                         produtoAtual.preco = novoPreco;
                                         produtos[i] = produtoAtual;
@@ -174,7 +218,16 @@ class Program
 
                                     case "3":
                                         Console.WriteLine("Informe a nova quantidade: ");
-                                        int quantidade = int.Parse(Console.ReadLine());
+
+                                        int quantidade;
+
+                                        while (true)
+                                        {
+                                            if (int.TryParse(Console.ReadLine(), out quantidade))
+                                                break;
+
+                                            Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+                                        }
 
                                         produtoAtual.quantidadeEmEstoque = quantidade;
                                         produtos[i] = produtoAtual;
@@ -247,8 +300,9 @@ class Program
     }
 
     static void ImprimirEstoque()
-    { 
+    {
         Console.Clear();
+
         foreach (Produto estoque in produtos)
         {
             Console.WriteLine("ID: " + estoque.ID);
@@ -265,6 +319,7 @@ class Program
     static void ImprimirVendas()
     {
         Console.Clear();
+
         foreach (Venda imprimeVendas in vendasRealizadas)
         {
             Console.WriteLine("ID: " + imprimeVendas.ID);
@@ -274,6 +329,9 @@ class Program
             Console.WriteLine("============================");
             Console.WriteLine();
         }
+
+        Console.WriteLine("\nPressione ENTER para voltar ao menu.");
+        Console.ReadLine();
     }
 
     static void Main(string[] args)
@@ -288,7 +346,12 @@ class Program
             Console.WriteLine("5 - Imprimir relatório de vendas: ");
             Console.WriteLine("0 - Sair");
 
-            int opcao = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int opcao))
+            {
+                Console.WriteLine("Opção inválida! Digite um número.");
+                Console.ReadLine();
+                continue;
+            }
 
             switch (opcao)
             {
