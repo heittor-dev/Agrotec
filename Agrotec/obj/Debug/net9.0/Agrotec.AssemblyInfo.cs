@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Agrotec")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb7e2cb6ee4ac386dcac86c86178fc0132d39838")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+028b07fc9dd0b8854d4d7beed209885c38c195cc")]
 [assembly: System.Reflection.AssemblyProductAttribute("Agrotec")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Agrotec")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

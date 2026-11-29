@@ -15,16 +15,18 @@ class Program
         public int ID;
         public string nome;
         public double preco;
-        public int quantidade;
+        public int quantidadeEmEstoque;
         public string unidadeMedida;
+        public double valorVenda;
     }
 
     struct Venda
     {
         public int ID;
         public string nome;
-        public int quantidade;
+        public int quantidadeVendida;
         public double precoUnitario;
+        public double valorVenda;
         public DateTime dataHoraVenda;
     }
 
@@ -47,7 +49,7 @@ class Program
             ID = IDaleatorio.Next(1, 9999),
             nome = nome,
             preco = preco,
-            quantidade = quantidade,
+            quantidadeEmEstoque = quantidade,
             unidadeMedida = unidadeMedida
         });
     }
@@ -63,8 +65,8 @@ class Program
             {
                 Console.WriteLine("Digite a quantidade: ");
                 int quantidade = int.Parse(Console.ReadLine());
-
-                if (produtos[i].quantidade < quantidade)
+                
+                if (produtos[i].quantidadeEmEstoque < quantidade)
                 {
                     Console.WriteLine("Quantidade insisponivel. ");
                 }
@@ -72,23 +74,32 @@ class Program
                 {
                     Produto produtoAtual = produtos[i];
 
-                    produtoAtual.quantidade -= quantidade;
+                    produtoAtual.quantidadeEmEstoque -= quantidade;
 
                     produtos[i] = produtoAtual;
+                    
                     
                     Venda venda = new Venda
                     {
                         ID = produtos[i].ID,
                         nome = produtos[i].nome,
-                        quantidade = quantidade,
+                        quantidadeVendida = quantidade,
                         precoUnitario = produtos[i].preco,
+                        valorVenda = (quantidade * produtos[i].preco),
                         dataHoraVenda = DateTime.Now
                     };
 
                     vendasRealizadas.Push(venda);
+
+                    Console.WriteLine("Venda realizada com sucesso!");
+                    Console.WriteLine("Nome:  " + venda.nome + "\n" +
+                                      "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
+                                      "Valor da Venda: " + venda.valorVenda + "\n ");
                     break;
                 }
+                
             }
+            
         }
     }
 
@@ -99,7 +110,7 @@ class Program
             Console.WriteLine("ID: " + listagemProdutos.ID,
                 "Nome: " + listagemProdutos.nome,
                 "Preço: " + listagemProdutos.preco,
-                "Quantidade: " + listagemProdutos.quantidade,
+                "Quantidade: " + listagemProdutos.quantidadeEmEstoque,
                 "Unidade Medida: " + listagemProdutos.unidadeMedida);
         }
 
@@ -152,7 +163,7 @@ class Program
                                     case "3":
                                         Console.WriteLine("Informe a nova quantidade: ");
                                         int  quantidade = int.Parse(Console.ReadLine());
-                                        produtoAtual.quantidade = quantidade;
+                                        produtoAtual.quantidadeEmEstoque = quantidade;
                                         produtos[i] = produtoAtual;
                                         break;
                                     
@@ -247,3 +258,4 @@ class Program
         }
     }
 }
+
