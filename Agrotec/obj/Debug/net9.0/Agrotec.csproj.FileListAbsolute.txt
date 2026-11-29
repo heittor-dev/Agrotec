@@ -12,3 +12,4 @@
 /Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.pdb
 /Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.genruntimeconfig.cache
 /Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/ref/Agrotec.dll
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.sourcelink.json

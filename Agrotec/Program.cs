@@ -94,6 +94,50 @@ class Program
 
     static void ConsultarProdutos()
     {
+        foreach (Produto listagemProdutos in produtos)
+        {
+            Console.WriteLine("ID: " + listagemProdutos.ID,
+                "Nome: " + listagemProdutos.nome,
+                "Preço: " + listagemProdutos.preco,
+                "Quantidade: " + listagemProdutos.quantidade,
+                "Unidade Medida: " + listagemProdutos.unidadeMedida);
+        }
+
+        Console.WriteLine("O que deseja fazer: ");
+        {
+            while (true)
+            {
+                int opcao = Console.Read();
+                Console.WriteLine("===MENU===");
+                Console.WriteLine("1 - Editar Produto");
+                Console.WriteLine("2 - Excluir Produto");
+                Console.WriteLine("3 - Sair");
+
+                switch (opcao)
+                {
+                    case 1:
+                        Console.WriteLine("Informe o nome do produto: ");
+                        string nome = Console.ReadLine();
+
+                        for (int i = 0; i < produtos.Count; i++)
+                        {
+                            if (produtos[i].nome == nome)
+                            {
+                                
+                            }
+                        }
+                        break;
+                    
+                    case 2:
+
+                        break;
+                    
+                    case 3:
+                        break;
+                }
+                
+            }
+        }
 
     }
 
