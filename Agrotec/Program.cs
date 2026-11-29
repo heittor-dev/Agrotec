@@ -56,6 +56,7 @@ class Program
 
     static void RealizarVenda()
     {
+        Console.Clear();
         Console.WriteLine("Digite o nome do produto: ");
         string nome = Console.ReadLine();
 
@@ -106,6 +107,7 @@ class Program
 
     static void ConsultarProdutos()
     {
+        Console.Clear();
         foreach (Produto listagemProdutos in produtos)
         {
             Console.WriteLine($"ID: {listagemProdutos.ID}");
@@ -245,7 +247,8 @@ class Program
     }
 
     static void ImprimirEstoque()
-    {
+    { 
+        Console.Clear();
         foreach (Produto estoque in produtos)
         {
             Console.WriteLine("ID: " + estoque.ID);
@@ -261,8 +264,16 @@ class Program
 
     static void ImprimirVendas()
     {
-        
-        
+        Console.Clear();
+        foreach (Venda imprimeVendas in vendasRealizadas)
+        {
+            Console.WriteLine("ID: " + imprimeVendas.ID);
+            Console.WriteLine("Nome: " + imprimeVendas.nome);
+            Console.WriteLine("Valor da Venda: " + imprimeVendas.valorVenda);
+            Console.WriteLine("Hora da venda: " + imprimeVendas.dataHoraVenda);
+            Console.WriteLine("============================");
+            Console.WriteLine();
+        }
     }
 
     static void Main(string[] args)
