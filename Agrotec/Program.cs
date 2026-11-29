@@ -123,6 +123,59 @@ class Program
                         {
                             if (produtos[i].nome == nome)
                             {
+                                Console.WriteLine("O que deseja alterar: \n" +
+                                                  "1 - Nome \n" +
+                                                  "2 - Preço \n" +
+                                                  "3 - Quantidade \n" +
+                                                  "4 - Unidade de Medida \n" +
+                                                  "5 - Sair \n");
+                                string resposta = Console.ReadLine();
+                                
+                                Produto produtoAtual = produtos[i];
+
+                                switch (resposta)
+                                {
+                                    case "1":
+                                        Console.WriteLine("Informe o novo nome: ");
+                                        string novoNome = Console.ReadLine();
+                                        produtoAtual.nome = novoNome;
+                                        produtos[i] = produtoAtual;
+                                        break;
+                                    
+                                    case "2":
+                                        Console.WriteLine("Informe o novo preço: ");
+                                        double novoPreco = double.Parse(Console.ReadLine());
+                                        produtoAtual.preco = novoPreco;
+                                        produtos[i] = produtoAtual;
+                                        break;
+                                        
+                                    case "3":
+                                        Console.WriteLine("Informe a nova quantidade: ");
+                                        int  quantidade = int.Parse(Console.ReadLine());
+                                        produtoAtual.quantidade = quantidade;
+                                        produtos[i] = produtoAtual;
+                                        break;
+                                    
+                                    case "4":
+                                        Console.WriteLine("Informe a nova unidade de medida: ");
+                                        string unidadeMedida = Console.ReadLine();
+                                        produtoAtual.unidadeMedida = unidadeMedida;
+                                        produtos[i] = produtoAtual;
+                                        break;
+                                    
+                                    case "5":
+                                        Console.WriteLine("Saindo...");
+                                        break;
+                                    
+                                    default:
+                                        Console.WriteLine("Número inválido");
+                                        break;
+                                        
+                                        
+                                        
+                                }
+
+                                
                                 
                             }
                         }
