@@ -1,0 +1,152 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.IO;
+
+class Program
+{
+    private static Random IDaleatorio = new Random();
+    static List<Produto> produtos = new List<Produto>();
+    static Stack<Venda> vendasRealizadas = new Stack<Venda>();
+
+    struct Produto
+    {
+        public int ID;
+        public string nome;
+        public double preco;
+        public int quantidade;
+        public string unidadeMedida;
+    }
+
+    struct Venda
+    {
+        public int ID;
+        public string nome;
+        public int quantidade;
+        public double precoUnitario;
+        public DateTime dataHoraVenda;
+    }
+
+    static void CadastrarProdutos()
+    {
+        Console.WriteLine("Digite o nome do produto: ");
+        string nome = Console.ReadLine();
+
+        Console.WriteLine("Digite o valor do produto: ");
+        double preco = double.Parse(Console.ReadLine());
+
+        Console.WriteLine("Digite o quantidade do produto: ");
+        int quantidade = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Digite o unidade do produto: ");
+        string unidadeMedida = Console.ReadLine();
+
+        produtos.Add(new Produto
+        {
+            ID = IDaleatorio.Next(1, 9999),
+            nome = nome,
+            preco = preco,
+            quantidade = quantidade,
+            unidadeMedida = unidadeMedida
+        });
+    }
+
+    static void RealizarVenda()
+    {
+        Console.WriteLine("Digite o nome do produto: ");
+        string nome = Console.ReadLine();
+
+        for (int i = 0; i < produtos.Count; i++)
+        {
+            if (produtos[i].nome == nome)
+            {
+                Console.WriteLine("Digite a quantidade: ");
+                int quantidade = int.Parse(Console.ReadLine());
+
+                if (produtos[i].quantidade < quantidade)
+                {
+                    Console.WriteLine("Quantidade insisponivel. ");
+                }
+                else
+                {
+                    Produto produtoAtual = produtos[i];
+
+                    produtoAtual.quantidade -= quantidade;
+
+                    produtos[i] = produtoAtual;
+                    
+                    Venda venda = new Venda
+                    {
+                        ID = produtos[i].ID,
+                        nome = produtos[i].nome,
+                        quantidade = quantidade,
+                        precoUnitario = produtos[i].preco,
+                        dataHoraVenda = DateTime.Now
+                    };
+
+                    vendasRealizadas.Push(venda);
+                    break;
+                }
+            }
+        }
+    }
+
+    static void ConsultarProdutos()
+    {
+
+    }
+
+    static void ImprimirEstoque()
+    {
+
+    }
+
+    static void ImprimirVendas()
+    {
+
+    }
+
+    static void Main(string[] args)
+    {
+        while (true)
+        {
+            string opcao;
+            Console.WriteLine("===MENU===");
+            Console.WriteLine("1 - Cadastrar Produto: ");
+            Console.WriteLine("2 - Realizar Venda: ");
+            Console.WriteLine("3 - Consultar/Excluir Produto: ");
+            Console.WriteLine("4 - Imprimir Estoque:");
+            Console.WriteLine("5 - Imprimir relatório de vendas: ");
+            Console.WriteLine("0 - Sair");
+            opcao = Console.ReadLine();
+
+            switch (opcao)
+            {
+                case "1":
+                    CadastrarProdutos();
+                    break;
+
+                case "2":
+                    RealizarVenda();
+                    break;
+
+                case "3":
+                    ConsultarProdutos();
+                    break;
+
+                case "4":
+                    ImprimirEstoque();
+                    break;
+
+                case "5":
+                    ImprimirVendas();
+                    break;
+
+                default:
+                    Console.WriteLine("Digite outra opção.");
+                    break;
+            }
+        }
+    }
+}

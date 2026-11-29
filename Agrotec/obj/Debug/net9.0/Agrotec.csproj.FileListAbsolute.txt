@@ -1,0 +1,14 @@
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/bin/Debug/net9.0/Agrotec
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/bin/Debug/net9.0/Agrotec.deps.json
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/bin/Debug/net9.0/Agrotec.runtimeconfig.json
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/bin/Debug/net9.0/Agrotec.dll
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/bin/Debug/net9.0/Agrotec.pdb
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.GeneratedMSBuildEditorConfig.editorconfig
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.AssemblyInfoInputs.cache
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.AssemblyInfo.cs
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.csproj.CoreCompileInputs.cache
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.dll
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/refint/Agrotec.dll
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.pdb
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/Agrotec.genruntimeconfig.cache
+/Users/heittorluiz/Desktop/MONOLITO/Agrotec/Agrotec/obj/Debug/net9.0/ref/Agrotec.dll
