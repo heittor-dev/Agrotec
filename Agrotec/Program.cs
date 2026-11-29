@@ -7,6 +7,7 @@ using System.IO;
 class Program
 {
     private static Random IDaleatorio = new Random();
+
     static List<Produto> produtos = new List<Produto>();
     static Stack<Venda> vendasRealizadas = new Stack<Venda>();
 
@@ -64,7 +65,7 @@ class Program
             {
                 Console.WriteLine("Digite a quantidade: ");
                 int quantidade = int.Parse(Console.ReadLine());
-                
+
                 if (produtos[i].quantidadeEmEstoque < quantidade)
                 {
                     Console.WriteLine("Quantidade insisponivel. ");
@@ -76,8 +77,7 @@ class Program
                     produtoAtual.quantidadeEmEstoque -= quantidade;
 
                     produtos[i] = produtoAtual;
-                    
-                    
+
                     Venda venda = new Venda
                     {
                         ID = produtos[i].ID,
@@ -91,14 +91,16 @@ class Program
                     vendasRealizadas.Push(venda);
 
                     Console.WriteLine("Venda realizada com sucesso!");
-                    Console.WriteLine("Nome:  " + venda.nome + "\n" +
-                                      "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
-                                      "Valor da Venda: " + venda.valorVenda + "\n ");
+
+                    Console.WriteLine(
+                        "Nome: " + venda.nome + "\n" +
+                        "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
+                        "Valor da Venda: " + venda.valorVenda + "\n"
+                    );
+
                     break;
                 }
-                
             }
-            
         }
     }
 
@@ -114,14 +116,17 @@ class Program
         }
 
         Console.WriteLine("O que deseja fazer: ");
+
         {
             string nome;
+
             while (true)
             {
                 Console.WriteLine("===MENU===");
                 Console.WriteLine("1 - Editar Produto");
                 Console.WriteLine("2 - Excluir Produto");
                 Console.WriteLine("3 - Sair");
+
                 int opcao = int.Parse(Console.ReadLine());
 
                 switch (opcao)
@@ -134,14 +139,17 @@ class Program
                         {
                             if (produtos[i].nome == nome)
                             {
-                                Console.WriteLine("O que deseja alterar: \n" +
-                                                  "1 - Nome \n" +
-                                                  "2 - Preço \n" +
-                                                  "3 - Quantidade \n" +
-                                                  "4 - Unidade de Medida \n" +
-                                                  "5 - Sair \n");
+                                Console.WriteLine(
+                                    "O que deseja alterar: \n" +
+                                    "1 - Nome \n" +
+                                    "2 - Preço \n" +
+                                    "3 - Quantidade \n" +
+                                    "4 - Unidade de Medida \n" +
+                                    "5 - Sair \n"
+                                );
+
                                 string resposta = Console.ReadLine();
-                                
+
                                 Produto produtoAtual = produtos[i];
 
                                 switch (resposta)
@@ -149,61 +157,59 @@ class Program
                                     case "1":
                                         Console.WriteLine("Informe o novo nome: ");
                                         string novoNome = Console.ReadLine();
+
                                         produtoAtual.nome = novoNome;
                                         produtos[i] = produtoAtual;
                                         break;
-                                    
+
                                     case "2":
                                         Console.WriteLine("Informe o novo preço: ");
                                         double novoPreco = double.Parse(Console.ReadLine());
+
                                         produtoAtual.preco = novoPreco;
                                         produtos[i] = produtoAtual;
                                         break;
-                                        
+
                                     case "3":
                                         Console.WriteLine("Informe a nova quantidade: ");
-                                        int  quantidade = int.Parse(Console.ReadLine());
+                                        int quantidade = int.Parse(Console.ReadLine());
+
                                         produtoAtual.quantidadeEmEstoque = quantidade;
                                         produtos[i] = produtoAtual;
                                         break;
-                                    
+
                                     case "4":
                                         Console.WriteLine("Informe a nova unidade de medida: ");
                                         string unidadeMedida = Console.ReadLine();
+
                                         produtoAtual.unidadeMedida = unidadeMedida;
                                         produtos[i] = produtoAtual;
                                         break;
-                                    
+
                                     case "5":
                                         Console.WriteLine("Saindo...");
                                         break;
-                                    
+
                                     default:
                                         Console.WriteLine("Número inválido");
                                         break;
-                                        
-                                        
-                                        
                                 }
-
-                                
-                                
                             }
                         }
+
                         break;
-                    
+
                     case 2:
                         Console.WriteLine("Informe o nome do produto: ");
                         nome = Console.ReadLine();
-
 
                         for (int i = 0; i < produtos.Count; i++)
                         {
                             if (produtos[i].nome == nome)
                             {
                                 Console.WriteLine("Deseja excluir o produto:  " + produtos[i].nome);
+
                                 char resposta = char.ToUpper(char.Parse(Console.ReadLine()));
-                                
 
                                 if (resposta == 'S')
                                 {
@@ -219,43 +225,50 @@ class Program
                                 {
                                     Console.WriteLine("Opcao invalida");
                                 }
+
                                 break;
-                                
                             }
-                                
                         }
 
                         break;
-                    
+
                     case 3:
                         Console.WriteLine("Saindo...");
                         return;
-                    
+
                     default:
                         Console.WriteLine("Opcao invalida");
                         break;
                 }
-                
             }
         }
-
     }
 
     static void ImprimirEstoque()
     {
-        
+        foreach (Produto estoque in produtos)
+        {
+            Console.WriteLine("ID: " + estoque.ID);
+            Console.WriteLine("Nome: " + estoque.nome);
+            Console.WriteLine("Preço: " + estoque.preco);
+            Console.WriteLine("Unidade de Medida: " + estoque.unidadeMedida);
+            Console.WriteLine("Quantidade em Estoque: " + estoque.quantidadeEmEstoque);
+        }
+
+        Console.WriteLine("\nPressione ENTER para voltar ao menu.");
+        Console.ReadLine();
     }
 
     static void ImprimirVendas()
     {
-
+        
+        
     }
 
     static void Main(string[] args)
     {
         while (true)
         {
-            Console.Clear();
             Console.WriteLine("===MENU===");
             Console.WriteLine("1 - Cadastrar Produto: ");
             Console.WriteLine("2 - Realizar Venda: ");
@@ -263,6 +276,7 @@ class Program
             Console.WriteLine("4 - Imprimir Estoque:");
             Console.WriteLine("5 - Imprimir relatório de vendas: ");
             Console.WriteLine("0 - Sair");
+
             int opcao = int.Parse(Console.ReadLine());
 
             switch (opcao)
@@ -274,12 +288,12 @@ class Program
                 case 2:
                     RealizarVenda();
                     break;
-                
+
                 case 3:
                     ConsultarProdutos();
                     break;
 
-                case 4: 
+                case 4:
                     ImprimirEstoque();
                     break;
 
@@ -294,4 +308,3 @@ class Program
         }
     }
 }
-
