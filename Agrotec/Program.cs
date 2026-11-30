@@ -9,16 +9,25 @@ class Program
 {
     private static Random IDaleatorio = new Random();
 
-    static List<Produto> produtos = new List<Produto>();
+    static List<Sementes> sementes = new List<Sementes>();
+    static List<Implementos> implementos = new List<Implementos>();
     static Stack<Venda> vendasRealizadas = new Stack<Venda>();
 
-    struct Produto
+    struct Sementes
     {
         public int ID;
         public string nome;
         public double preco;
         public int quantidadeEmEstoque;
         public string unidadeMedida;
+    }
+
+    struct Implementos
+    {
+        public int ID;
+        public string nome;
+        public double preco;
+        public int quantidadeEmEstoque;
     }
 
     struct Venda
@@ -33,6 +42,20 @@ class Program
 
     static void CadastrarProdutos()
     {
+        Console.WriteLine("Qual o tipo do produto: ");
+        Console.WriteLine("1 - Semente");
+        Console.WriteLine("2 - Implemento");
+
+        int tipo;
+
+        while (true)
+        {
+            if (int.TryParse(Console.ReadLine(), out tipo))
+                break;
+
+            Console.WriteLine("Tipo inválido! Digite um número:");
+        }
+
         Console.WriteLine("Digite o nome do produto: ");
         string nome = Console.ReadLine();
 
@@ -60,17 +83,30 @@ class Program
             Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
         }
 
-        Console.WriteLine("Digite a unidade do produto: ");
-        string unidadeMedida = Console.ReadLine();
-
-        produtos.Add(new Produto
+        if (tipo == 1)
         {
-            ID = IDaleatorio.Next(1, 9999),
-            nome = nome,
-            preco = preco,
-            quantidadeEmEstoque = quantidade,
-            unidadeMedida = unidadeMedida
-        });
+            Console.WriteLine("Digite a unidade do produto: ");
+            string unidadeMedida = Console.ReadLine();
+
+            sementes.Add(new Sementes
+            {
+                ID = IDaleatorio.Next(1, 9999),
+                nome = nome,
+                preco = preco,
+                quantidadeEmEstoque = quantidade,
+                unidadeMedida = unidadeMedida
+            });
+        }
+        else
+        {
+            implementos.Add(new Implementos
+            {
+                ID = IDaleatorio.Next(1, 9999),
+                nome = nome,
+                preco = preco,
+                quantidadeEmEstoque = quantidade
+            });
+        }
     }
 
     static void RealizarVenda()
@@ -80,9 +116,9 @@ class Program
         Console.WriteLine("Digite o nome do produto: ");
         string nome = Console.ReadLine();
 
-        for (int i = 0; i < produtos.Count; i++)
+        for (int i = 0; i < sementes.Count; i++)
         {
-            if (produtos[i].nome == nome)
+            if (sementes[i].nome == nome)
             {
                 Console.WriteLine("Digite a quantidade: ");
 
@@ -96,25 +132,78 @@ class Program
                     Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
                 }
 
-                if (produtos[i].quantidadeEmEstoque < quantidade)
+                if (sementes[i].quantidadeEmEstoque < quantidade)
                 {
                     Console.WriteLine("Quantidade indisponível. ");
                 }
                 else
                 {
-                    Produto produtoAtual = produtos[i];
+                    Sementes sementeAtual = sementes[i];
 
-                    produtoAtual.quantidadeEmEstoque -= quantidade;
+                    sementeAtual.quantidadeEmEstoque -= quantidade;
 
-                    produtos[i] = produtoAtual;
+                    sementes[i] = sementeAtual;
 
                     Venda venda = new Venda
                     {
-                        ID = produtos[i].ID,
-                        nome = produtos[i].nome,
+                        ID = sementes[i].ID,
+                        nome = sementes[i].nome,
                         quantidadeVendida = quantidade,
-                        precoUnitario = produtos[i].preco,
-                        valorVenda = (quantidade * produtos[i].preco),
+                        precoUnitario = sementes[i].preco,
+                        valorVenda = (quantidade * sementes[i].preco),
+                        dataHoraVenda = DateTime.Now
+                    };
+
+                    vendasRealizadas.Push(venda);
+
+                    Console.WriteLine("Venda realizada com sucesso!");
+
+                    Console.WriteLine(
+                        "Nome: " + venda.nome + "\n" +
+                        "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
+                        "Valor da Venda: " + venda.valorVenda + "\n"
+                    );
+
+                    break;
+                }
+            }
+        }
+
+        for (int i = 0; i < implementos.Count; i++)
+        {
+            if (implementos[i].nome == nome)
+            {
+                Console.WriteLine("Digite a quantidade: ");
+
+                int quantidade;
+
+                while (true)
+                {
+                    if (int.TryParse(Console.ReadLine(), out quantidade))
+                        break;
+
+                    Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+                }
+
+                if (implementos[i].quantidadeEmEstoque < quantidade)
+                {
+                    Console.WriteLine("Quantidade indisponível. ");
+                }
+                else
+                {
+                    Implementos implementoAtual = implementos[i];
+
+                    implementoAtual.quantidadeEmEstoque -= quantidade;
+
+                    implementos[i] = implementoAtual;
+
+                    Venda venda = new Venda
+                    {
+                        ID = implementos[i].ID,
+                        nome = implementos[i].nome,
+                        quantidadeVendida = quantidade,
+                        precoUnitario = implementos[i].preco,
+                        valorVenda = (quantidade * implementos[i].preco),
                         dataHoraVenda = DateTime.Now
                     };
 
@@ -138,13 +227,21 @@ class Program
     {
         Console.Clear();
 
-        foreach (Produto listagemProdutos in produtos)
+        foreach (Sementes listagemSementes in sementes)
         {
-            Console.WriteLine($"ID: {listagemProdutos.ID}");
-            Console.WriteLine($"Nome: {listagemProdutos.nome}");
-            Console.WriteLine($"Preço: {listagemProdutos.preco}");
-            Console.WriteLine($"Quantidade em Estoque: {listagemProdutos.quantidadeEmEstoque}");
-            Console.WriteLine($"Unidade de Medida: {listagemProdutos.unidadeMedida}");
+            Console.WriteLine($"ID: {listagemSementes.ID}");
+            Console.WriteLine($"Nome: {listagemSementes.nome}");
+            Console.WriteLine($"Preço: {listagemSementes.preco}");
+            Console.WriteLine($"Quantidade em Estoque: {listagemSementes.quantidadeEmEstoque}");
+            Console.WriteLine($"Unidade de Medida: {listagemSementes.unidadeMedida}");
+        }
+
+        foreach (Implementos listagemImplementos in implementos)
+        {
+            Console.WriteLine($"ID: {listagemImplementos.ID}");
+            Console.WriteLine($"Nome: {listagemImplementos.nome}");
+            Console.WriteLine($"Preço: {listagemImplementos.preco}");
+            Console.WriteLine($"Quantidade em Estoque: {listagemImplementos.quantidadeEmEstoque}");
         }
 
         Console.WriteLine("O que deseja fazer: ");
@@ -172,9 +269,9 @@ class Program
                         Console.WriteLine("Informe o nome do produto: ");
                         nome = Console.ReadLine();
 
-                        for (int i = 0; i < produtos.Count; i++)
+                        for (int i = 0; i < sementes.Count; i++)
                         {
-                            if (produtos[i].nome == nome)
+                            if (sementes[i].nome == nome)
                             {
                                 Console.WriteLine(
                                     "O que deseja alterar: \n" +
@@ -187,7 +284,7 @@ class Program
 
                                 string resposta = Console.ReadLine();
 
-                                Produto produtoAtual = produtos[i];
+                                Sementes sementeAtual = sementes[i];
 
                                 switch (resposta)
                                 {
@@ -195,8 +292,8 @@ class Program
                                         Console.WriteLine("Informe o novo nome: ");
                                         string novoNome = Console.ReadLine();
 
-                                        produtoAtual.nome = novoNome;
-                                        produtos[i] = produtoAtual;
+                                        sementeAtual.nome = novoNome;
+                                        sementes[i] = sementeAtual;
                                         break;
 
                                     case "2":
@@ -212,8 +309,8 @@ class Program
                                             Console.WriteLine("Preço inválido! Digite um número:");
                                         }
 
-                                        produtoAtual.preco = novoPreco;
-                                        produtos[i] = produtoAtual;
+                                        sementeAtual.preco = novoPreco;
+                                        sementes[i] = sementeAtual;
                                         break;
 
                                     case "3":
@@ -229,19 +326,90 @@ class Program
                                             Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
                                         }
 
-                                        produtoAtual.quantidadeEmEstoque = quantidade;
-                                        produtos[i] = produtoAtual;
+                                        sementeAtual.quantidadeEmEstoque = quantidade;
+                                        sementes[i] = sementeAtual;
                                         break;
 
                                     case "4":
                                         Console.WriteLine("Informe a nova unidade de medida: ");
                                         string unidadeMedida = Console.ReadLine();
 
-                                        produtoAtual.unidadeMedida = unidadeMedida;
-                                        produtos[i] = produtoAtual;
+                                        sementeAtual.unidadeMedida = unidadeMedida;
+                                        sementes[i] = sementeAtual;
                                         break;
 
                                     case "5":
+                                        Console.WriteLine("Saindo...");
+                                        break;
+
+                                    default:
+                                        Console.WriteLine("Número inválido");
+                                        break;
+                                }
+                            }
+                        }
+
+                        for (int i = 0; i < implementos.Count; i++)
+                        {
+                            if (implementos[i].nome == nome)
+                            {
+                                Console.WriteLine(
+                                    "O que deseja alterar: \n" +
+                                    "1 - Nome \n" +
+                                    "2 - Preço \n" +
+                                    "3 - Quantidade \n" +
+                                    "4 - Sair \n"
+                                );
+
+                                string resposta = Console.ReadLine();
+
+                                Implementos implementoAtual = implementos[i];
+
+                                switch (resposta)
+                                {
+                                    case "1":
+                                        Console.WriteLine("Informe o novo nome: ");
+                                        string novoNome = Console.ReadLine();
+
+                                        implementoAtual.nome = novoNome;
+                                        implementos[i] = implementoAtual;
+                                        break;
+
+                                    case "2":
+                                        Console.WriteLine("Informe o novo preço: ");
+
+                                        double novoPreco;
+
+                                        while (true)
+                                        {
+                                            if (double.TryParse(Console.ReadLine(), out novoPreco))
+                                                break;
+
+                                            Console.WriteLine("Preço inválido! Digite um número:");
+                                        }
+
+                                        implementoAtual.preco = novoPreco;
+                                        implementos[i] = implementoAtual;
+                                        break;
+
+                                    case "3":
+                                        Console.WriteLine("Informe a nova quantidade: ");
+
+                                        int quantidade;
+
+                                        while (true)
+                                        {
+                                            if (int.TryParse(Console.ReadLine(), out quantidade))
+                                                break;
+
+                                            Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+                                        }
+
+                                        implementoAtual.quantidadeEmEstoque = quantidade;
+                                        implementos[i] = implementoAtual;
+                                        break;
+
+                                    case "4":
                                         Console.WriteLine("Saindo...");
                                         break;
 
@@ -258,17 +426,44 @@ class Program
                         Console.WriteLine("Informe o nome do produto: ");
                         nome = Console.ReadLine();
 
-                        for (int i = 0; i < produtos.Count; i++)
+                        for (int i = 0; i < sementes.Count; i++)
                         {
-                            if (produtos[i].nome == nome)
+                            if (sementes[i].nome == nome)
                             {
-                                Console.WriteLine("Deseja excluir o produto:  " + produtos[i].nome);
+                                Console.WriteLine("Deseja excluir o produto:  " + sementes[i].nome);
 
                                 char resposta = char.ToUpper(char.Parse(Console.ReadLine()));
 
                                 if (resposta == 'S')
                                 {
-                                    produtos.RemoveAt(i);
+                                    sementes.RemoveAt(i);
+                                    Console.WriteLine("Produto removido com Sucesso!");
+                                }
+                                else if (resposta == 'N')
+                                {
+                                    Console.WriteLine("Retornando...");
+                                    return;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Opcao invalida");
+                                }
+
+                                break;
+                            }
+                        }
+
+                        for (int i = 0; i < implementos.Count; i++)
+                        {
+                            if (implementos[i].nome == nome)
+                            {
+                                Console.WriteLine("Deseja excluir o produto:  " + implementos[i].nome);
+
+                                char resposta = char.ToUpper(char.Parse(Console.ReadLine()));
+
+                                if (resposta == 'S')
+                                {
+                                    implementos.RemoveAt(i);
                                     Console.WriteLine("Produto removido com Sucesso!");
                                 }
                                 else if (resposta == 'N')
@@ -303,12 +498,20 @@ class Program
     {
         Console.Clear();
 
-        foreach (Produto estoque in produtos)
+        foreach (Sementes estoque in sementes)
         {
             Console.WriteLine("ID: " + estoque.ID);
             Console.WriteLine("Nome: " + estoque.nome);
             Console.WriteLine("Preço: " + estoque.preco);
             Console.WriteLine("Unidade de Medida: " + estoque.unidadeMedida);
+            Console.WriteLine("Quantidade em Estoque: " + estoque.quantidadeEmEstoque);
+        }
+
+        foreach (Implementos estoque in implementos)
+        {
+            Console.WriteLine("ID: " + estoque.ID);
+            Console.WriteLine("Nome: " + estoque.nome);
+            Console.WriteLine("Preço: " + estoque.preco);
             Console.WriteLine("Quantidade em Estoque: " + estoque.quantidadeEmEstoque);
         }
 
