@@ -12,6 +12,8 @@ class Program
     static List<Sementes> sementes = new List<Sementes>();
     static List<Implementos> implementos = new List<Implementos>();
     static Stack<Venda> vendasRealizadas = new Stack<Venda>();
+    
+    
 
     struct Sementes
     {
@@ -40,6 +42,48 @@ class Program
         public DateTime dataHoraVenda;
     }
 
+    static void SalvarSementes()
+    {
+        List<string> linhas = new List<string>();
+
+        foreach (Sementes semente in sementes)
+        {
+            string linha = semente.ID + ";" + semente.nome + ";" + semente.preco + ";" + semente.quantidadeEmEstoque + ";" + semente.unidadeMedida;
+
+            linhas.Add(linha);
+        }
+
+        File.WriteAllLines("sementes.txt", linhas);
+    }
+    
+    static void SalvarImplementos()
+    {
+        List<string> linhas = new List<string>();
+
+        foreach (Implementos implemento in implementos)
+        {
+            string linha = implemento.ID + ";" + implemento.nome + ";" + implemento.preco + ";" + implemento.quantidadeEmEstoque;
+
+            linhas.Add(linha);
+        }
+
+        File.WriteAllLines("implementos.txt", linhas);
+    }
+    
+    static void SalvarVendasRealizadas()
+    {
+        List<string> linhas = new List<string>();
+
+        foreach (Venda venda in vendasRealizadas)
+        {
+            string linha = venda.ID + ";" + venda.nome + ";" + venda.quantidadeVendida +  ";" + venda.precoUnitario + ";" + venda.valorVenda + ";" + venda.dataHoraVenda;
+
+            linhas.Add(linha);
+        }
+
+        File.WriteAllLines("vendasRealizadas.txt", linhas);
+    }
+    
     static void CadastrarProdutos()
     {
         Console.WriteLine("Qual o tipo do produto: ");
@@ -107,6 +151,9 @@ class Program
                 quantidadeEmEstoque = quantidade
             });
         }
+        
+        SalvarSementes();
+        SalvarImplementos();
     }
 
     static void RealizarVenda()
@@ -155,6 +202,8 @@ class Program
                     };
 
                     vendasRealizadas.Push(venda);
+                    SalvarSementes();
+                    SalvarVendasRealizadas();
 
                     Console.WriteLine("Venda realizada com sucesso!");
 
@@ -208,6 +257,8 @@ class Program
                     };
 
                     vendasRealizadas.Push(venda);
+                    SalvarImplementos();
+                    SalvarVendasRealizadas();
 
                     Console.WriteLine("Venda realizada com sucesso!");
 
@@ -353,6 +404,8 @@ class Program
                                         Console.WriteLine("Número inválido");
                                         break;
                                 }
+
+                                SalvarSementes();
                             }
                         }
 
@@ -430,6 +483,8 @@ class Program
                                         Console.WriteLine("Número inválido");
                                         break;
                                 }
+
+                                SalvarImplementos();
                             }
                         }
 
@@ -450,6 +505,7 @@ class Program
                                 if (resposta == 'S')
                                 {
                                     sementes.RemoveAt(i);
+                                    SalvarSementes();
                                     Console.WriteLine("Produto removido com Sucesso!");
                                 }
                                 else if (resposta == 'N')
@@ -477,6 +533,7 @@ class Program
                                 if (resposta == 'S')
                                 {
                                     implementos.RemoveAt(i);
+                                    SalvarImplementos();
                                     Console.WriteLine("Produto removido com Sucesso!");
                                 }
                                 else if (resposta == 'N')
