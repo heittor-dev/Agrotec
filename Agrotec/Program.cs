@@ -233,7 +233,7 @@ class Program
             Console.WriteLine($"Nome: {listagemSementes.nome}");
             Console.WriteLine($"Preço: {listagemSementes.preco}");
             Console.WriteLine($"Quantidade em Estoque: {listagemSementes.quantidadeEmEstoque}");
-            Console.WriteLine($"Unidade de Medida: {listagemSementes.unidadeMedida}");
+            Console.WriteLine($"Unidade de Medida: {listagemSementes.unidadeMedida}\n");
         }
 
         foreach (Implementos listagemImplementos in implementos)
@@ -241,7 +241,7 @@ class Program
             Console.WriteLine($"ID: {listagemImplementos.ID}");
             Console.WriteLine($"Nome: {listagemImplementos.nome}");
             Console.WriteLine($"Preço: {listagemImplementos.preco}");
-            Console.WriteLine($"Quantidade em Estoque: {listagemImplementos.quantidadeEmEstoque}");
+            Console.WriteLine($"Quantidade em Estoque: {listagemImplementos.quantidadeEmEstoque}\n");
         }
 
         Console.WriteLine("O que deseja fazer: ");
@@ -271,8 +271,15 @@ class Program
 
                         for (int i = 0; i < sementes.Count; i++)
                         {
+                            
                             if (sementes[i].nome == nome)
                             {
+                                Console.WriteLine($"ID: {sementes[i].ID}");
+                                Console.WriteLine($"Nome: {sementes[i].nome}");
+                                Console.WriteLine($"Preço: {sementes[i].preco}");
+                                Console.WriteLine($"Quantidade em Estoque: {sementes[i].quantidadeEmEstoque}");
+                                Console.WriteLine($"Unidade de medida: {sementes[i].unidadeMedida}\n");
+                                
                                 Console.WriteLine(
                                     "O que deseja alterar: \n" +
                                     "1 - Nome \n" +
@@ -351,8 +358,14 @@ class Program
 
                         for (int i = 0; i < implementos.Count; i++)
                         {
+                            
                             if (implementos[i].nome == nome)
                             {
+                                Console.WriteLine($"ID: {implementos[i].ID}");
+                                Console.WriteLine($"Nome: {implementos[i].nome}");
+                                Console.WriteLine($"Preço: {implementos[i].preco}");
+                                Console.WriteLine($"Quantidade em Estoque: {implementos[i].quantidadeEmEstoque}\n");
+                                
                                 Console.WriteLine(
                                     "O que deseja alterar: \n" +
                                     "1 - Nome \n" +
