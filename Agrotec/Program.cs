@@ -43,6 +43,7 @@ class Program
         public double precoUnitario;
         public double valorVenda;
         public DateTime dataHoraVenda;
+        public string categoria;   // "Semente" ou "Implemento"
     }
 
     // =====================================================================
@@ -83,7 +84,7 @@ class Program
 
         foreach (Venda venda in vendasRealizadas)
         {
-            string linha = venda.ID + ";" + venda.nome + ";" + venda.quantidadeVendida +  ";" + venda.precoUnitario + ";" + venda.valorVenda + ";" + venda.dataHoraVenda;
+            string linha = venda.ID + ";" + venda.nome + ";" + venda.quantidadeVendida +  ";" + venda.precoUnitario + ";" + venda.valorVenda + ";" + venda.dataHoraVenda + ";" + venda.categoria;
 
             linhas.Add(linha);
         }
@@ -164,6 +165,16 @@ class Program
             venda.precoUnitario = double.Parse(pedacos[3]);
             venda.valorVenda = double.Parse(pedacos[4]);
             venda.dataHoraVenda = DateTime.Now;
+
+            // vendas salvas antes deste campo existir têm só 6 pedaços
+            if (pedacos.Length > 6)
+            {
+                venda.categoria = pedacos[6];
+            }
+            else
+            {
+                venda.categoria = "Sem categoria";
+            }
             
             vendasRealizadas.Push(venda);
         }
@@ -230,7 +241,8 @@ class Program
             quantidadeVendida = quantidade,
             precoUnitario = sementes[posicao].preco,
             valorVenda = (quantidade * sementes[posicao].preco),
-            dataHoraVenda = DateTime.Now
+            dataHoraVenda = DateTime.Now,
+            categoria = "Semente"
         };
 
         vendasRealizadas.Push(venda);
@@ -255,7 +267,8 @@ class Program
             quantidadeVendida = quantidade,
             precoUnitario = implementos[posicao].preco,
             valorVenda = (quantidade * implementos[posicao].preco),
-            dataHoraVenda = DateTime.Now
+            dataHoraVenda = DateTime.Now,
+            categoria = "Implemento"
         };
 
         vendasRealizadas.Push(venda);
@@ -263,6 +276,35 @@ class Program
         SalvarVendasRealizadas();
 
         return venda;
+    }
+
+    // Soma o valor de todas as vendas de uma categoria ("Semente" ou "Implemento")
+    static double TotalVendasPorCategoria(string categoria)
+    {
+        double total = 0;
+
+        foreach (Venda venda in vendasRealizadas)
+        {
+            if (venda.categoria == categoria)
+            {
+                total += venda.valorVenda;
+            }
+        }
+
+        return total;
+    }
+
+    // Soma o valor de todas as vendas
+    static double TotalGeralVendas()
+    {
+        double total = 0;
+
+        foreach (Venda venda in vendasRealizadas)
+        {
+            total += venda.valorVenda;
+        }
+
+        return total;
     }
 
     // =====================================================================
@@ -738,12 +780,18 @@ class Program
         foreach (Venda imprimeVendas in vendasRealizadas)
         {
             Console.WriteLine("ID: " + imprimeVendas.ID);
+            Console.WriteLine("Categoria: " + imprimeVendas.categoria);
             Console.WriteLine("Nome: " + imprimeVendas.nome);
             Console.WriteLine("Valor da Venda: " + imprimeVendas.valorVenda);
             Console.WriteLine("Hora da venda: " + imprimeVendas.dataHoraVenda);
             Console.WriteLine("============================");
             Console.WriteLine();
         }
+
+        Console.WriteLine("===== TOTAIS =====");
+        Console.WriteLine("Total Sementes: " + TotalVendasPorCategoria("Semente"));
+        Console.WriteLine("Total Implementos: " + TotalVendasPorCategoria("Implemento"));
+        Console.WriteLine("Total Geral: " + TotalGeralVendas());
 
         Console.WriteLine("\nPressione ENTER para voltar ao menu.");
         Console.ReadLine();
