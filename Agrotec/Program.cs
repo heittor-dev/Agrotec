@@ -172,10 +172,98 @@ class Program
     
     // =====================================================================
     // 🟪 CAMADA DE LÓGICA DE NEGÓCIO
-    // (vazia por enquanto) Regras sem Console: buscar produto, conferir
-    // estoque, registrar venda... Hoje essas regras ainda estão dentro das
-    // funções de interface abaixo. Próximo passo: trazer para cá.
+    // Regras do sistema, SEM Console: só recebem dados e devolvem resultado.
     // =====================================================================
+
+    // Procura uma semente pelo nome. Devolve a posição na lista, ou -1 se não achar.
+    static int BuscarSemente(string nome)
+    {
+        for (int i = 0; i < sementes.Count; i++)
+        {
+            if (sementes[i].nome == nome)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    // Procura um implemento pelo nome. Devolve a posição na lista, ou -1 se não achar.
+    static int BuscarImplemento(string nome)
+    {
+        for (int i = 0; i < implementos.Count; i++)
+        {
+            if (implementos[i].nome == nome)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    // true se tem estoque suficiente para vender essa quantidade
+    static bool SementeTemEstoque(int posicao, int quantidade)
+    {
+        return sementes[posicao].quantidadeEmEstoque >= quantidade;
+    }
+
+    static bool ImplementoTemEstoque(int posicao, int quantidade)
+    {
+        return implementos[posicao].quantidadeEmEstoque >= quantidade;
+    }
+
+    // Desconta o estoque, registra a venda, salva e devolve a venda criada
+    static Venda VenderSemente(int posicao, int quantidade)
+    {
+        Sementes sementeAtual = sementes[posicao];
+
+        sementeAtual.quantidadeEmEstoque -= quantidade;
+
+        sementes[posicao] = sementeAtual;
+
+        Venda venda = new Venda
+        {
+            ID = sementes[posicao].ID,
+            nome = sementes[posicao].nome,
+            quantidadeVendida = quantidade,
+            precoUnitario = sementes[posicao].preco,
+            valorVenda = (quantidade * sementes[posicao].preco),
+            dataHoraVenda = DateTime.Now
+        };
+
+        vendasRealizadas.Push(venda);
+        SalvarSementes();
+        SalvarVendasRealizadas();
+
+        return venda;
+    }
+
+    static Venda VenderImplemento(int posicao, int quantidade)
+    {
+        Implementos implementoAtual = implementos[posicao];
+
+        implementoAtual.quantidadeEmEstoque -= quantidade;
+
+        implementos[posicao] = implementoAtual;
+
+        Venda venda = new Venda
+        {
+            ID = implementos[posicao].ID,
+            nome = implementos[posicao].nome,
+            quantidadeVendida = quantidade,
+            precoUnitario = implementos[posicao].preco,
+            valorVenda = (quantidade * implementos[posicao].preco),
+            dataHoraVenda = DateTime.Now
+        };
+
+        vendasRealizadas.Push(venda);
+        SalvarImplementos();
+        SalvarVendasRealizadas();
+
+        return venda;
+    }
 
     // =====================================================================
     // 🟦 CAMADA DE INTERFACE (CONSOLE)
@@ -260,113 +348,71 @@ class Program
         Console.WriteLine("Digite o nome do produto: ");
         string nome = Console.ReadLine();
 
-        for (int i = 0; i < sementes.Count; i++)
+        int posicaoSemente = BuscarSemente(nome);
+
+        if (posicaoSemente != -1)
         {
-            if (sementes[i].nome == nome)
+            Console.WriteLine("Digite a quantidade: ");
+
+            int quantidade;
+
+            while (true)
             {
-                Console.WriteLine("Digite a quantidade: ");
-
-                int quantidade;
-
-                while (true)
-                {
-                    if (int.TryParse(Console.ReadLine(), out quantidade))
-                        break;
-
-                    Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
-                }
-
-                if (sementes[i].quantidadeEmEstoque < quantidade)
-                {
-                    Console.WriteLine("Quantidade indisponível. ");
-                }
-                else
-                {
-                    Sementes sementeAtual = sementes[i];
-
-                    sementeAtual.quantidadeEmEstoque -= quantidade;
-
-                    sementes[i] = sementeAtual;
-
-                    Venda venda = new Venda
-                    {
-                        ID = sementes[i].ID,
-                        nome = sementes[i].nome,
-                        quantidadeVendida = quantidade,
-                        precoUnitario = sementes[i].preco,
-                        valorVenda = (quantidade * sementes[i].preco),
-                        dataHoraVenda = DateTime.Now
-                    };
-
-                    vendasRealizadas.Push(venda);
-                    SalvarSementes();
-                    SalvarVendasRealizadas();
-
-                    Console.WriteLine("Venda realizada com sucesso!");
-
-                    Console.WriteLine(
-                        "Nome: " + venda.nome + "\n" +
-                        "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
-                        "Valor da Venda: " + venda.valorVenda + "\n"
-                    );
-
+                if (int.TryParse(Console.ReadLine(), out quantidade))
                     break;
-                }
+
+                Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+            }
+
+            if (!SementeTemEstoque(posicaoSemente, quantidade))
+            {
+                Console.WriteLine("Quantidade indisponível. ");
+            }
+            else
+            {
+                Venda venda = VenderSemente(posicaoSemente, quantidade);
+
+                Console.WriteLine("Venda realizada com sucesso!");
+
+                Console.WriteLine(
+                    "Nome: " + venda.nome + "\n" +
+                    "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
+                    "Valor da Venda: " + venda.valorVenda + "\n"
+                );
             }
         }
 
-        for (int i = 0; i < implementos.Count; i++)
+        int posicaoImplemento = BuscarImplemento(nome);
+
+        if (posicaoImplemento != -1)
         {
-            if (implementos[i].nome == nome)
+            Console.WriteLine("Digite a quantidade: ");
+
+            int quantidade;
+
+            while (true)
             {
-                Console.WriteLine("Digite a quantidade: ");
-
-                int quantidade;
-
-                while (true)
-                {
-                    if (int.TryParse(Console.ReadLine(), out quantidade))
-                        break;
-
-                    Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
-                }
-
-                if (implementos[i].quantidadeEmEstoque < quantidade)
-                {
-                    Console.WriteLine("Quantidade indisponível. ");
-                }
-                else
-                {
-                    Implementos implementoAtual = implementos[i];
-
-                    implementoAtual.quantidadeEmEstoque -= quantidade;
-
-                    implementos[i] = implementoAtual;
-
-                    Venda venda = new Venda
-                    {
-                        ID = implementos[i].ID,
-                        nome = implementos[i].nome,
-                        quantidadeVendida = quantidade,
-                        precoUnitario = implementos[i].preco,
-                        valorVenda = (quantidade * implementos[i].preco),
-                        dataHoraVenda = DateTime.Now
-                    };
-
-                    vendasRealizadas.Push(venda);
-                    SalvarImplementos();
-                    SalvarVendasRealizadas();
-
-                    Console.WriteLine("Venda realizada com sucesso!");
-
-                    Console.WriteLine(
-                        "Nome: " + venda.nome + "\n" +
-                        "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
-                        "Valor da Venda: " + venda.valorVenda + "\n"
-                    );
-
+                if (int.TryParse(Console.ReadLine(), out quantidade))
                     break;
-                }
+
+                Console.WriteLine("Quantidade inválida! Digite um número inteiro:");
+            }
+
+            if (!ImplementoTemEstoque(posicaoImplemento, quantidade))
+            {
+                Console.WriteLine("Quantidade indisponível. ");
+            }
+            else
+            {
+                Venda venda = VenderImplemento(posicaoImplemento, quantidade);
+
+                Console.WriteLine("Venda realizada com sucesso!");
+
+                Console.WriteLine(
+                    "Nome: " + venda.nome + "\n" +
+                    "Quantidade vendida: " + venda.quantidadeVendida + "\n" +
+                    "Valor da Venda: " + venda.valorVenda + "\n"
+                );
             }
         }
     }
@@ -418,10 +464,10 @@ class Program
                         Console.WriteLine("Informe o nome do produto: ");
                         nome = Console.ReadLine();
 
-                        for (int i = 0; i < sementes.Count; i++)
                         {
-                            
-                            if (sementes[i].nome == nome)
+                            int i = BuscarSemente(nome);
+
+                            if (i != -1)
                             {
                                 Console.WriteLine($"ID: {sementes[i].ID}");
                                 Console.WriteLine($"Nome: {sementes[i].nome}");
@@ -507,10 +553,10 @@ class Program
                             }
                         }
 
-                        for (int i = 0; i < implementos.Count; i++)
                         {
-                            
-                            if (implementos[i].nome == nome)
+                            int i = BuscarImplemento(nome);
+
+                            if (i != -1)
                             {
                                 Console.WriteLine($"ID: {implementos[i].ID}");
                                 Console.WriteLine($"Nome: {implementos[i].nome}");
@@ -592,9 +638,10 @@ class Program
                         Console.WriteLine("Informe o nome do produto: ");
                         nome = Console.ReadLine();
 
-                        for (int i = 0; i < sementes.Count; i++)
                         {
-                            if (sementes[i].nome == nome)
+                            int i = BuscarSemente(nome);
+
+                            if (i != -1)
                             {
                                 Console.WriteLine("Deseja excluir o produto:  " + sementes[i].nome);
 
@@ -615,14 +662,13 @@ class Program
                                 {
                                     Console.WriteLine("Opcao invalida");
                                 }
-
-                                break;
                             }
                         }
 
-                        for (int i = 0; i < implementos.Count; i++)
                         {
-                            if (implementos[i].nome == nome)
+                            int i = BuscarImplemento(nome);
+
+                            if (i != -1)
                             {
                                 Console.WriteLine("Deseja excluir o produto:  " + implementos[i].nome);
 
@@ -643,8 +689,6 @@ class Program
                                 {
                                     Console.WriteLine("Opcao invalida");
                                 }
-
-                                break;
                             }
                         }
 
