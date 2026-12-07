@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -7,6 +6,10 @@ using System.IO;
 
 class Program
 {
+    // =====================================================================
+    // 🟨 CAMADA DE DADOS
+    // Structs (modelos) e listas que guardam os dados na memória.
+    // =====================================================================
     private static Random IDaleatorio = new Random();
 
     static List<Sementes> sementes = new List<Sementes>();
@@ -42,6 +45,10 @@ class Program
         public DateTime dataHoraVenda;
     }
 
+    // =====================================================================
+    // 🟩 CAMADA DE PERSISTÊNCIA
+    // Salvar e carregar os dados em arquivos .txt (separados por ;).
+    // =====================================================================
     static void SalvarSementes()
     {
         List<string> linhas = new List<string>();
@@ -163,6 +170,17 @@ class Program
     }
     
     
+    // =====================================================================
+    // 🟪 CAMADA DE LÓGICA DE NEGÓCIO
+    // (vazia por enquanto) Regras sem Console: buscar produto, conferir
+    // estoque, registrar venda... Hoje essas regras ainda estão dentro das
+    // funções de interface abaixo. Próximo passo: trazer para cá.
+    // =====================================================================
+
+    // =====================================================================
+    // 🟦 CAMADA DE INTERFACE (CONSOLE)
+    // Menus, perguntas ao usuário e mensagens na tela.
+    // =====================================================================
     static void CadastrarProdutos()
     {
         Console.WriteLine("Qual o tipo do produto: ");
