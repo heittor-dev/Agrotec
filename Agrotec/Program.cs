@@ -83,6 +83,85 @@ class Program
 
         File.WriteAllLines("vendasRealizadas.txt", linhas);
     }
+
+    static void CarregarSementes()
+    {
+        if (!File.Exists(@"sementes.txt"))
+        {
+            return;
+        }
+        
+        string[] linhas = File.ReadAllLines(@"sementes.txt");
+        
+        foreach (string linha in linhas)
+        {
+            linha.Split(';');
+            string [] pedacos =  linha.Split(';');
+            
+            Sementes semente = new Sementes();
+            
+            semente.ID = int.Parse(pedacos[0]);
+            semente.nome = pedacos[1];
+            semente.preco = double.Parse(pedacos[2]);
+            semente.quantidadeEmEstoque = int.Parse(pedacos[3]);
+            semente.unidadeMedida = pedacos[4];
+            
+            sementes.Add(semente);
+        }
+
+        
+    }
+
+    static void CarregarImplementos()
+    {
+        if (!File.Exists(@"implementos.txt"))
+        {
+            return;
+        }
+        
+        string[] linhas = File.ReadAllLines(@"implementos.txt");
+        
+        foreach (string linha in linhas)
+        {
+            linha.Split(';');
+            string[] pedacos = linha.Split(';');
+            
+            Implementos implemento = new Implementos();
+            
+            implemento.ID = int.Parse(pedacos[0]);
+            implemento.nome = pedacos[1];
+            implemento.preco = double.Parse(pedacos[2]);
+            implemento.quantidadeEmEstoque = int.Parse(pedacos[3]);
+            
+            implementos.Add(implemento);
+        }
+    }
+
+    static void CarregarVendasRealizadas()
+    {
+        if (!File.Exists(@"vendasRealizadas.txt"))
+        {
+            return;
+        }
+        string[] linhas = File.ReadAllLines(@"vendasRealizadas.txt");
+
+        foreach (string linha in linhas)
+        {
+            linha.Split();
+            string [] pedacos = linha.Split(';');
+            
+            Venda venda = new Venda();
+            venda.ID = int.Parse(pedacos[0]);
+            venda.nome = pedacos[1];
+            venda.quantidadeVendida = int.Parse(pedacos[2]);
+            venda.precoUnitario = double.Parse(pedacos[3]);
+            venda.valorVenda = double.Parse(pedacos[4]);
+            venda.dataHoraVenda = DateTime.Now;
+            
+            vendasRealizadas.Push(venda);
+        }
+    }
+    
     
     static void CadastrarProdutos()
     {
@@ -299,7 +378,8 @@ class Program
 
         {
             string nome;
-
+            
+            
             while (true)
             {
                 Console.WriteLine("===MENU===");
@@ -609,6 +689,10 @@ class Program
 
     static void Main(string[] args)
     {
+        CarregarSementes();
+        CarregarImplementos();
+        CarregarVendasRealizadas();
+        
         while (true)
         {
             Console.WriteLine("===MENU===");
